@@ -1,0 +1,1 @@
+Pasta reservada. O aviso sonoro do AetherOS é sintetizado em tempo real pela Web Audio API (js/modules/pomodoro.js).

@@ -1,0 +1,17 @@
+/* Hábitos */
+.habits__week { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; font-size: var(--fs-sm); }
+.habits__week .btn:disabled { opacity: .35; pointer-events: none; }
+.habits__form { display: flex; gap: var(--s2); }
+.habits__form input { flex: 1; min-width: 0; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--s2) var(--s3); }
+.habits__scroll { overflow-x: auto; }
+.habits__table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); text-align: center; }
+.habits__table th, .habits__table td { padding: var(--s2); border-bottom: 1px solid var(--border); }
+.habits__table tbody th { text-align: left; min-width: 130px; overflow-wrap: anywhere; }
+.habits__table thead th { color: var(--muted); font-size: var(--fs-xs); }
+.habits__table thead small { display: block; }
+.habits__table thead .is-today { color: var(--accent); }
+.habits__check { width: 34px; height: 34px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); font-weight: 700; transition: transform var(--fast) var(--spring), background-color var(--fast) var(--ease); }
+.habits__check:hover { transform: scale(1.12); border-color: var(--accent); }
+.habits__check:active { transform: scale(.92); }
+.habits__check[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.habits__check:disabled { opacity: .3; pointer-events: none; }

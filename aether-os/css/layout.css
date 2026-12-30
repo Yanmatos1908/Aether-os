@@ -1,0 +1,30 @@
+/* Grid principal e responsividade */
+body {
+  font-family: var(--font); color: var(--text); background-color: var(--bg);
+  background-image:
+    radial-gradient(60vmax 50vmax at 0% 0%, var(--aurora-1), transparent 70%),
+    radial-gradient(55vmax 45vmax at 100% 20%, var(--aurora-2), transparent 70%),
+    radial-gradient(50vmax 40vmax at 50% 110%, var(--aurora-3), transparent 70%);
+  background-attachment: fixed;
+}
+.app { width: min(1440px, 100%); margin-inline: auto; padding: var(--s4); display: grid; gap: var(--s4); }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); }
+.brand, .topbar__actions { display: flex; align-items: center; gap: var(--s3); }
+.dashboard {
+  display: grid; gap: var(--s4);
+  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-areas: "board pomodoro" "analytics analytics";
+}
+.board { grid-area: board; }
+.pomodoro { grid-area: pomodoro; }
+.analytics { grid-area: analytics; }
+.kanban { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+
+@media (max-width: 1100px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr); grid-template-areas: "board" "pomodoro" "analytics"; }
+}
+@media (max-width: 700px) {
+  .app { padding: var(--s2); }
+  .kanban { grid-template-columns: minmax(0, 1fr); }
+  .hide-sm { display: none; }
+}

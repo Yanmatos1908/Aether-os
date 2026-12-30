@@ -1,0 +1,27 @@
+/* Design System */
+:root {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: .75rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.125rem; --fs-xl: 2.75rem;
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
+  --radius-sm: 10px; --radius: 18px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --fast: 180ms; --slow: 450ms;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0d1a; --aurora-1: #4c3bcf66; --aurora-2: #0f766e55; --aurora-3: #9d174d40;
+  --glass: rgb(255 255 255 / .06); --glass-strong: rgb(24 27 48 / .92); --border: rgb(255 255 255 / .12);
+  --surface: rgb(255 255 255 / .07); --surface-hover: rgb(255 255 255 / .13);
+  --text: #eef0ff; --muted: #a7abca; --accent: #8b7dff; --accent-2: #2dd4bf; --on-accent: #0b0d1a;
+  --danger: #ff7a90; --shadow: 0 20px 50px rgb(0 0 0 / .35);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef0fb; --aurora-1: #a79bff80; --aurora-2: #7fe3d380; --aurora-3: #ffb3cf70;
+  --glass: rgb(255 255 255 / .55); --glass-strong: rgb(255 255 255 / .95); --border: rgb(30 34 80 / .12);
+  --surface: rgb(255 255 255 / .7); --surface-hover: #fff;
+  --text: #171a33; --muted: #50557a; --accent: #5443d6; --accent-2: #0f766e; --on-accent: #fff;
+  --danger: #be123c; --shadow: 0 16px 40px rgb(50 50 110 / .14);
+}

@@ -1,0 +1,26 @@
+/* Notas: usa as variáveis de /css/variables.css */
+.notes { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--s4); }
+.notes__field { width: 100%; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--s2) var(--s3); }
+.notes__list { display: flex; flex-direction: column; gap: var(--s1); max-height: 60vh; overflow-y: auto; padding: 2px; }
+.notes__item { width: 100%; text-align: left; display: flex; flex-direction: column; padding: var(--s2) var(--s3); border-radius: var(--radius-sm); border: 1px solid transparent; transition: background-color var(--fast) var(--ease), transform var(--fast) var(--spring); }
+.notes__item:hover { background: var(--surface-hover); transform: translateX(3px); }
+.notes__item:active { transform: scale(.98); }
+.notes__item[aria-current="true"] { background: var(--surface-hover); border-color: var(--accent); }
+.notes__item strong { font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.notes__item small, .notes__empty { color: var(--muted); font-size: var(--fs-xs); }
+.notes__editor { display: flex; flex-direction: column; gap: var(--s3); flex: 1; }
+.notes__bar { display: flex; align-items: center; gap: var(--s2); }
+.notes__panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); height: 60vh; }
+.notes__panes textarea { resize: none; height: 100%; font-family: var(--font-mono); font-size: var(--fs-sm); }
+.notes__preview { min-height: 0; overflow: auto; overflow-wrap: anywhere; padding: var(--s3); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.notes__preview > * { margin-bottom: var(--s3); }
+.notes__preview ul { list-style: disc; padding-left: var(--s5); }
+.notes__preview code { font-family: var(--font-mono); font-size: .9em; background: var(--surface-hover); border-radius: 5px; padding: 0 var(--s1); }
+.notes__preview pre { overflow-x: auto; background: var(--surface); border-radius: var(--radius-sm); padding: var(--s3); }
+.notes__preview pre code { background: none; padding: 0; }
+@media (max-width: 800px) {
+  .notes, .notes__panes { grid-template-columns: minmax(0, 1fr); }
+  .notes__panes { height: auto; }
+  .notes__panes textarea, .notes__preview { height: 40vh; }
+  .notes__bar { flex-wrap: wrap; }
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AetherOS: painel pessoal de produtividade">
+  <title>AetherOS</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script>
+    // Aplica o tema salvo antes da primeira pintura (evita flash).
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem('aether:theme'); } catch {}
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="notes/notes.css">
+  <link rel="stylesheet" href="habits/habits.css">
+  <link rel="stylesheet" href="finance/finance.css">
+  <link rel="stylesheet" href="backup/backup.css">
+  <style>
+    .tabs { display: flex; gap: var(--s2); padding: var(--s2); overflow-x: auto; }
+    .tabs .btn { flex: 1; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .tabs .btn[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+    main { min-width: 0; }
+    .view { min-width: 0; animation: rise var(--slow) var(--ease); }
+  </style>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4ZM14 6l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#board">Pular para o quadro</a>
+
+  <div class="app">
+    <header class="topbar glass">
+      <div class="brand">
+        <img src="assets/icons/favicon.svg" alt="" width="32" height="32">
+        <div>
+          <h1>AetherOS</h1>
+          <p id="today"></p>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <button type="button" class="btn" id="palette-open" aria-keyshortcuts="Control+K Meta+K">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="hide-sm">Comandos</span> <kbd class="hide-sm">Ctrl K</kbd>
+        </button>
+        <button type="button" class="btn btn--icon" id="theme-toggle" aria-label="Alternar tema">
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs glass" aria-label="Seções">
+      <a class="btn" href="#/dashboard">Dashboard</a>
+      <a class="btn" href="#/notes">Notas</a>
+      <a class="btn" href="#/habits">Hábitos</a>
+      <a class="btn" href="#/finance">Finanças</a>
+      <a class="btn" href="#/backup">Backup</a>
+    </nav>
+
+    <main>
+    <div class="view dashboard" data-view="dashboard">
+      <section class="card glass board" id="board" aria-labelledby="board-title" tabindex="-1">
+        <header class="card__header">
+          <h2 id="board-title">Quadro de tarefas</h2>
+          <button type="button" class="btn btn--primary" id="task-new">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Nova tarefa
+          </button>
+        </header>
+        <div class="kanban" id="kanban"></div>
+        <p class="hint">Arraste os cartões, use as setas do cartão ou Alt + ← / →.</p>
+      </section>
+
+      <section class="card glass pomodoro" id="pomodoro" aria-labelledby="pomo-title" tabindex="-1">
+        <header class="card__header">
+          <h2 id="pomo-title">Pomodoro</h2>
+          <span class="badge" id="pomo-count"></span>
+        </header>
+        <div class="segmented" id="pomo-modes" role="group" aria-label="Modo do timer">
+          <button type="button" data-mode="focus">Foco</button>
+          <button type="button" data-mode="short">Pausa curta</button>
+          <button type="button" data-mode="long">Pausa longa</button>
+        </div>
+        <div class="ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" class="ring__stop-a"/><stop offset="1" class="ring__stop-b"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring__track" cx="100" cy="100" r="88"/>
+            <circle class="ring__progress" id="pomo-ring" cx="100" cy="100" r="88"/>
+          </svg>
+          <div class="ring__label">
+            <time id="pomo-time" role="timer">25:00</time>
+            <span id="pomo-status" aria-live="polite">Pronto</span>
+          </div>
+        </div>
+        <div class="pomodoro__controls">
+          <button type="button" class="btn btn--primary" id="pomo-toggle">Iniciar</button>
+          <button type="button" class="btn" id="pomo-reset">Reiniciar</button>
+        </div>
+      </section>
+
+      <section class="card glass analytics" id="analytics" aria-labelledby="chart-title" tabindex="-1">
+        <header class="card__header">
+          <h2 id="chart-title">Últimos 7 dias</h2>
+          <ul class="legend">
+            <li class="legend__tasks">Tarefas concluídas</li>
+            <li class="legend__focus">Ciclos de foco</li>
+          </ul>
+        </header>
+        <div class="chart">
+          <canvas id="chart" tabindex="0" role="img" aria-label="Gráfico de produtividade. Use as setas para percorrer os dias."></canvas>
+          <div class="tooltip" id="chart-tooltip" role="status" hidden></div>
+        </div>
+        <table class="sr-only" id="chart-table"></table>
+      </section>
+    </div>
+    <div class="view" data-view="notes" id="notes" tabindex="-1" hidden></div>
+    <div class="view" data-view="habits" id="habits" tabindex="-1" hidden></div>
+    <div class="view" data-view="finance" id="finance" tabindex="-1" hidden></div>
+    <div class="view" data-view="backup" id="backup" tabindex="-1" hidden></div>
+    </main>
+  </div>
+
+  <dialog class="modal glass" id="task-dialog" aria-labelledby="task-dialog-title">
+    <form method="dialog" id="task-form">
+      <h2 id="task-dialog-title">Nova tarefa</h2>
+      <label>Título <input name="title" required maxlength="120" autocomplete="off"></label>
+      <label>Descrição <textarea name="description" rows="3" maxlength="500"></textarea></label>
+      <label>Coluna <select name="status"></select></label>
+      <div class="modal__actions">
+        <button type="button" class="btn" data-close>Cancelar</button>
+        <button type="submit" class="btn btn--primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal glass palette" id="palette" aria-label="Paleta de comandos">
+    <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" autocomplete="off" placeholder="Buscar comando ou digitar nova tarefa…">
+    <ul id="palette-list" role="listbox" aria-label="Comandos"></ul>
+    <p class="hint">↑ ↓ navegar · Enter executar · Esc fechar</p>
+  </dialog>
+
+  <div class="toast glass" id="toast" hidden>
+    <span id="toast-text" role="status"></span>
+    <button type="button" class="btn" id="toast-action"></button>
+  </div>
+  <noscript>O AetherOS precisa de JavaScript.</noscript>
+</body>
+</html>

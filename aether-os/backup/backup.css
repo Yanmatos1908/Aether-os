@@ -1,0 +1,6 @@
+/* Backup */
+.backup { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--s4); }
+.backup .btn { margin-top: auto; }
+.backup__danger { border-color: color-mix(in srgb, var(--danger) 50%, var(--border)); }
+.backup__danger .btn { color: var(--danger); border-color: var(--danger); }
+.backup__danger .btn:hover { background: color-mix(in srgb, var(--danger) 16%, transparent); }
